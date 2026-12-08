@@ -1014,7 +1014,7 @@ async function buildReport(){
    const date=month+'-'+String(day).padStart(2,'0');
    const record=byDate.get(date);
    const validOrders=(record?.orders||[]).filter(o=>o.zn||Number(o.weight)||Number(o.points));
-   const weight=validOrders.reduce((sum,o)=>sum+(Number(o.weight)||0)*1000,0);
+   const weight=validOrders.reduce((sum,o)=>sum+(Number(o.weight)||0)*1000*(o.type==='ТЭК'?rates.tek:1),0);
    const overtime=record?(Number(record.overtime)||0):0;
    daily.push({day,date,record,weight,overtime});
   }
